@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "docker-sandbox-guest-to-host-communicator"
-version = "0.1.0"
+version = "1.0.0"
 description = "HTTP bridge for triggering host actions from a container/VM guest"
 readme = "README.md"
 license = {file = "LICENSE"}
