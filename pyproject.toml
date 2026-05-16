@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docker-sandbox-guest-to-host-communicator"
+version = "0.1.0"
+description = "HTTP bridge for triggering host actions from a container/VM guest"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: No Input/Output (Daemon)",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://github.com/gene1wood/docker-sandbox-guest-to-host-communicator"
+Repository = "https://github.com/gene1wood/docker-sandbox-guest-to-host-communicator"
+
+[project.scripts]
+sandbox-comm-daemon = "docker_sandbox_guest_to_host_communicator.daemon:cli_main"
+sandbox-comm = "docker_sandbox_guest_to_host_communicator.client:cli_main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["docker_sandbox_guest_to_host_communicator"]

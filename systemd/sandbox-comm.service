@@ -1,0 +1,30 @@
+# User service — install to ~/.config/systemd/user/sandbox-comm.service
+#
+# systemctl --user daemon-reload
+# systemctl --user enable --now sandbox-comm
+# systemctl --user status sandbox-comm
+
+[Unit]
+Description=Sandbox guest-to-host communicator daemon
+Documentation=https://github.com/gene1wood/docker-sandbox-guest-to-host-communicator
+# Start after the user's graphical session is available so desktop
+# notifications work. Remove if running headless.
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/sandbox-comm-daemon
+Restart=on-failure
+RestartSec=5
+
+# TCP port to listen on. Guests connect via http://host.docker.internal:PORT/
+# Must be opened in the sandbox network policy:
+#   sbx policy allow network -g "localhost:9999"
+Environment=SANDBOX_COMM_URL=http://host.docker.internal:9999
+
+# Keep logs available via journalctl --user -u sandbox-comm
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
